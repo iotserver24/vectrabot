@@ -154,7 +154,7 @@ fun CloudWorkspaceScreen() {
         token = ""; open = null; workspaces = emptyList(); listed = false; error = message
     }
     suspend fun attach(row: WorkspaceRow): OpenSandbox {
-        withContext(Dispatchers.IO) { api.post("/api/instances/${row.id}/wake", token, "{}") }
+        // /attach wakes the sandbox itself; a separate /wake would double the wait.
         val attach = withContext(Dispatchers.IO) { api.post("/api/instances/${row.id}/attach", token, JSONObject().put("device", "phone").toString()) }
         val host = attach.optString("url")
         val session = attach.optString("token")
